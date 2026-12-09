@@ -32,7 +32,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [2] = LAYOUT(
         KC_NO,  KC_NO,  KC_F2,  KC_NO,  KC_NO,  KC_NO,                    KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,   KC_NO,
-        KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,                    QK_MACRO_3,QK_MACRO_4,KC_NO, KC_NO, KC_NO, KC_NO,
+        KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,                    QK_MACRO_3,QK_MACRO_4,QK_MACRO_5, KC_NO, KC_NO, KC_NO,
         KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,                    KC_LEFT,KC_DOWN,KC_UP, KC_RGHT,KC_NO,   KC_NO,
         KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO, KC_NO,     KC_MUTE,KC_NO,  KC_NO,  KC_NO,  KC_NO,  KC_NO,   KC_NO,
                         KC_NO,  KC_NO,  KC_NO,  KC_NO, KC_NO,      KC_NO, KC_NO,  KC_NO,  KC_NO,  KC_NO
@@ -63,6 +63,9 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 return false;
             case QK_MACRO_4:
                 SEND_STRING(SS_DOWN(X_LALT)SS_DOWN(X_LSFT)SS_TAP(X_MINS)SS_UP(X_LSFT)SS_UP(X_LALT));
+                return false;
+            case QK_MACRO_5: // AeroSpace: center floating window (alt-shift-0)
+                SEND_STRING(SS_DOWN(X_LALT)SS_DOWN(X_LSFT)SS_TAP(X_0)SS_UP(X_LSFT)SS_UP(X_LALT));
                 return false;
         }
     }
